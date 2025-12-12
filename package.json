@@ -22,6 +22,7 @@
   },
   "homepage": "https://github.com/codemify-automation/playwright-agents-demo#readme",
   "devDependencies": {
-    "@playwright/test": "^1.57.0"
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.1"
   }
 }
