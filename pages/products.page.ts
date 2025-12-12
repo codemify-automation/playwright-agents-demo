@@ -12,7 +12,7 @@ export class ProductsPage extends BasePage {
     super(page);
     this.pageHeading = page.getByRole('heading', { name: 'Products' });
     this.productsButton = page.getByRole('button', { name: 'Products' });
-    this.cartButton = page.getByRole('button', { name: /Cart/ });
+    this.cartButton = page.getByRole('button', { name: /^Cart( \d+)?$/ });
     this.logoutButton = page.getByRole('button', { name: 'Logout' });
     this.productCount = page.getByText(/\d+ items/);
   }
@@ -43,7 +43,7 @@ export class ProductsPage extends BasePage {
   }
 
   async verifyCartBadge(count: number) {
-    await expect(this.cartButton).toHaveText(`Cart ${count}`);
+    await expect(this.cartButton).toHaveText(`Cart${count}`);
   }
 
   async navigateToCart() {

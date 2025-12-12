@@ -1,19 +1,15 @@
 // spec: specs/codemify-store-test-plan.md
 // seed: tests/seed.spec.ts
 
-import { test, expect } from '@playwright/test';
-import { LoginPage, ProductsPage, CartPage, CheckoutPage } from '../../pages';
+import { test, expect } from '../fixtures/auth.fixture';
+import { ProductsPage, CartPage, CheckoutPage } from '../../pages';
 
 test.describe('Checkout Process', () => {
-  test('Complete checkout with valid information', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
-    const checkoutPage = new CheckoutPage(page);
-
-    // 1. Login with standard_user and add products to cart
-    await loginPage.navigate();
-    await loginPage.loginAsStandardUser();
+  test('Complete checkout with valid information', async ({ authenticatedPage }) => {
+    const productsPage = new ProductsPage(authenticatedPage);
+    const cartPage = new CartPage(authenticatedPage);
+    const checkoutPage = new CheckoutPage(authenticatedPage);
+    
     await productsPage.addMultipleProductsToCart([1, 2]);
 
     // 2. Navigate to Checkout page
@@ -25,8 +21,10 @@ test.describe('Checkout Process', () => {
 
     // 13. Click 'Complete Order' button
     await checkoutPage.completeOrder();
+    await authenticatedPage.pause();
 
-    // Verify cart is emptied after successful order
-    await expect(page.getByRole('button', { name: 'Cart' })).toBeVisible();
+    // Verify successful order completion - redirected to products page and cart is empty
+    await expect(productsPage.pageHeading).toBeVisible();
+    await expect(productsPage.cartButton).toHaveText('Cart');
   });
 });

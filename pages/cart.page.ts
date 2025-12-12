@@ -14,7 +14,7 @@ export class CartPage extends BasePage {
     this.continueShoppingButton = page.getByRole('button', { name: 'Continue Shopping' });
     this.checkoutButton = page.getByTestId('checkout-button');
     this.emptyCartMessage = page.getByText('Your cart is empty');
-    this.totalPrice = page.locator('[data-test="total-price"]');
+    this.totalPrice = page.locator('text="Total:"').locator('..').getByText(/^\$/);
   }
 
   getProductInCart(productName: string) {

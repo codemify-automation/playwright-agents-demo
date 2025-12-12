@@ -26,6 +26,7 @@ export class CheckoutPage extends BasePage {
   readonly expiryDateInput: Locator;
   readonly cvvInput: Locator;
   readonly completeOrderButton: Locator;
+  readonly cancelButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -40,6 +41,7 @@ export class CheckoutPage extends BasePage {
     this.expiryDateInput = page.getByTestId('expiry-date-input');
     this.cvvInput = page.getByTestId('cvv-input');
     this.completeOrderButton = page.getByTestId('complete-order-button');
+    this.cancelButton = page.getByRole('button', { name: 'Cancel' });
   }
 
   async fillCheckoutForm(info: CheckoutInfo) {
@@ -57,6 +59,10 @@ export class CheckoutPage extends BasePage {
 
   async completeOrder() {
     await this.completeOrderButton.click();
+  }
+
+  async cancelCheckout() {
+    await this.cancelButton.click();
   }
 
   async fillAndCompleteCheckout(info: CheckoutInfo) {
