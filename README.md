@@ -131,8 +131,63 @@ Ask your AI assistant:
 4. **Use meaningful names**: Give clear, descriptive names to your test plans and scenarios
 5. **Leverage the loop**: Use agents sequentially (planner → generator → healer) for best results
 
+## Other Prompts used in this Demo
+
+### 1. Generating a Page Object Model (POM)
+
+By default the Generator agent will not create a Page Object Model (POM) if you don't explicitly request it. So in order to generate a POM for your tests, you can provide the following prompt:
+
+```
+"Generate a Page Object Model for my tests"
+```
+
+**Warning:**
+
+If the generator agent doesn't have `"edit"` tool available by default in its definition on `.github/agents/playwright-test-generator.agent.md` it won't be able to generate the POM and apply to your test files, but instead it will generate the POM code inside the chat.
+
+You can resolve this in 3 ways:
+
+- copy-paste the generated code manually into your project
+- switch to the regular `Copilot Agent` and ask it to update your tests using the POM
+- you can add the `"edit"` tool to the Generator agent definition and then ask it to apply the POM to your tests.
+
+### 2. Generating Fixtures
+
+If you want to apply the DRY principle to your tests and avoid repeating the same setup code in multiple tests, you can create custom Playwright test fixtures.
+
+In our example we used this prompt to create an authenticated page fixture:
+
+```
+Create a Playwright test fixture called `authenticatedPage` that automatically logs in a user before each test.
+
+Requirements:
+- Create the fixture in `tests/fixtures/auth.fixture.ts`
+- The fixture should extend the base Playwright test
+- Type the fixture to return a `Page` object
+- Use the `LoginPage` class from `../../pages` to perform the login
+- Navigate to the login page and call `loginAsStandardUser()` method
+- Pass the authenticated page to tests using `await use(page)`
+- Export both the custom `test` object and `expect` from '@playwright/test'
+
+The fixture should follow this pattern:
+1. Import test as base and create a custom test object
+2. Define a type for the fixture that includes `authenticatedPage: Page`
+3. Extend the base test with the fixture
+4. In the fixture function, perform the login setup
+5. Use `await use(page)` to provide the page to the test
+
+This allows tests to import the custom test and use `{ authenticatedPage }` instead of `{ page }` when they need an authenticated session, while keeping the regular `{ page }` fixture available for tests that don't need authentication.
+```
+
+### 3. Creating a file with instructions
+
+As the Playwright Agents don't genrate tests using POM and fixutres by default, you can create a file with instructions for the Generator agent to follow when generating future tests, so that you don't have to repeat yourself every time. You can do this by providing the following prompt:
+
+```
+Create an instructions file with all the steps needed to write Playwright tests, with page object model and fixtures, so that we can reuse it for the other tests in the test plan.
+```
+
 ## Learn More
 
 - [Playwright Test Agents Documentation](https://playwright.dev/docs/test-agents)
 - [Playwright Documentation](https://playwright.dev/docs/intro)
-- [Playwright Training](https://learn.microsoft.com/en-us/training/modules/build-with-playwright/)
